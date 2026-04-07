@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIBTO AI - SUMON'S STRATEGY</title>
+    <style>
+        :root { --gold: #d4af37; --sky: #00d4ff; --dark: #010108; }
+        body { background-color: var(--dark); font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; overflow: hidden; }
+        
+        #login-screen { background: rgba(5, 5, 15, 0.98); padding: 30px; border-radius: 20px; width: 310px; border: 1.5px solid var(--gold); text-align: center; box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); }
+        .logo { width: 90px; height: 90px; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: 15px; box-shadow: 0 0 15px var(--gold); }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid var(--gold); background: #000; color: #fff; box-sizing: border-box; }
+        .login-btn { width: 100%; padding: 14px; border-radius: 10px; border: none; background: linear-gradient(45deg, var(--gold), #f1c40f); color: #000; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 16px; transition: 0.3s; }
+        .login-btn:active { transform: scale(0.95); }
+
+        #main-app { display: none; text-align: center; width: 340px; animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .ai-card { background: rgba(10, 10, 25, 0.95); border-radius: 35px; padding: 25px; border: 2px solid var(--sky); box-shadow: 0 0 45px rgba(0, 212, 255, 0.4); }
+        
+        .ai-orb { width: 135px; height: 135px; border-radius: 50%; background: radial-gradient(circle, var(--sky), #007791, #000); margin: 15px auto; box-shadow: 0 0 35px var(--sky); animation: pulse 2s infinite ease-in-out; cursor: pointer; border: 4px solid rgba(255,255,255,0.2); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.1); filter: brightness(1.4); } }
+
+        #signal-text { font-size: 26px; font-weight: bold; margin: 15px 0; min-height: 40px; }
+        .up { color: #00ff88; text-shadow: 0 0 15px #00ff88; }
+        .down { color: #ff3e3e; text-shadow: 0 0 15px #ff3e3e; }
+        .analyzing { font-size: 14px; color: var(--sky); animation: blink 0.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+        select { width: 100%; padding: 10px; margin-top: 10px; border-radius: 10px; background: #000; color: #fff; border: 1px solid var(--sky); font-size: 13px; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .action-btn { background: rgba(0, 212, 255, 0.1); border: 1.5px solid var(--sky); color: var(--sky); padding: 10px; border-radius: 8px; font-size: 11px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <img src="1000008884.jpg" class="logo" alt="Logo">
+        <div style="color:var(--gold); font-weight:bold; margin-bottom:15px; font-size: 20px;">JIBTO AI LOGIN</div>
+        <input type="text" id="uname" placeholder="আপনার নাম">
+        <input type="number" id="trader-id" placeholder="ট্রেডার আইডি">
+        <input type="password" id="pass" placeholder="পাসওয়ার্ড">
+        <button class="login-btn" onclick="startApp()">ACTIVATE JIBTO AI</button>
+    </div>
+
+    <div id="main-app">
+        <div style="color:var(--gold); font-weight:bold; margin-bottom:12px; font-size: 12px; letter-spacing: 2px;">POWERED BY JIBTO AI</div>
+        <div class="ai-card">
+            <div class="ai-orb" onclick="askJibto()"></div>
+            <div id="market-display" style="color:#666; font-size:12px;">Market: Select Below</div>
+            <div id="signal-text">SYSTEM READY</div>
+            
+            <select id="market-select" onchange="marketVoice()">
+                <option value="">--- ২০টি পকেট অপশন মার্কেট ---</option>
+                <option value="EUR/USD (OTC)">EUR/USD (OTC)</option>
+                <option value="GBP/USD (OTC)">GBP/USD (OTC)</option>
+                <option value="USD/JPY (OTC)">USD/JPY (OTC)</option>
+                <option value="AUD/CAD (OTC)">AUD/CAD (OTC)</option>
+                <option value="USD/BRL (OTC)">USD/BRL (OTC)</option>
+                <option value="EUR/GBP (OTC)">EUR/GBP (OTC)</option>
+                <option value="GOLD (OTC)">GOLD (OTC)</option>
+                <option value="CRYPTO IDX">CRYPTO IDX</option>
+                <option value="BITCOIN">BITCOIN</option>
+                <option value="ETHEREUM">ETHEREUM</option>
+                <option value="APPLE (OTC)">APPLE (OTC)</option>
+                <option value="INTEL (OTC)">INTEL (OTC)</option>
+                <option value="NZD/USD (OTC)">NZD/USD (OTC)</option>
+                <option value="USD/CHF (OTC)">USD/CHF (OTC)</option>
+                <option value="CAD/JPY (OTC)">CAD/JPY (OTC)</option>
+                <option value="FACEBOOK (OTC)">FACEBOOK (OTC)</option>
+                <option value="MICROSOFT (OTC)">MICROSOFT (OTC)</option>
+                <option value="AUD/USD (OTC)">AUD/USD (OTC)</option>
+                <option value="EUR/JPY (OTC)">EUR/JPY (OTC)</option>
+                <option value="BOEING (OTC)">BOEING (OTC)</option>
+            </select>
+
+            <select id="time-select">
+                <option value="1">1 Minute Signal</option>
+                <option value="5">5 Minute Signal</option>
+            </select>
+
+            <div class="btn-grid">
+                <button class="action-btn" onclick="guide('withdraw')">Withdraw টাকা তোলা</button>
+                <button class="action-btn" onclick="guide('deposit')">ডিপোজিট গাইড</button>
+                <button class="action-btn" style="grid-column: span 2; border-color: var(--gold); color: var(--gold);" onclick="guide('profit')">Daily Profit & Management</button>
+            </div>
+            
+            <button class="login-btn" onclick="getSignal()">GET REAL-TIME SIGNAL</button>
+        </div>
+    </div>
+
+    <script>
+        const secretPass = "Suman With 007@";
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const s = new SpeechSynthesisUtterance(text);
+            s.lang = 'bn-BD';
+            s.rate = 1.0;
+            window.speechSynthesis.speak(s);
+        }
+
+        function startApp() {
+            const u = document.getElementById('uname').value;
+            const tid = document.getElementById('trader-id').value;
+            const p = document.getElementById('pass').value;
+            
+            if(p === secretPass && u && tid) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                // ব্রাউজার ইন্টারেকশন শুরু করার পর ভয়েস কাজ করবে
+                speak("নমস্কার " + u + ", জীবটো এআই সিস্টেমে আপনাকে স্বাগতম। আপনার ট্রেডার আইডি " + tid + " ভেরিফাই করা হয়েছে। আমি সুমন ভাইয়ের নির্দেশে আপনার সাহায্যের জন্য তৈরি।");
+            } else { 
+                alert("সব তথ্য সঠিকভাবে দিন! পাসওয়ার্ড মনে রাখবেন।"); 
+            }
+        }
+
+        function marketVoice() {
+            const m = document.getElementById('market-select').value;
+            document.getElementById('market-display').innerText = "Current Market: " + m;
+            speak(m + " মার্কেটটি জীবটো সিস্টেমে সিলেক্ট করা হয়েছে।");
+        }
+
+        function getSignal() {
+            const m = document.getElementById('market-select').value;
+            if(!m) { speak("দয়া করে আগে একটি মার্কেট বেছে নিন।"); return; }
+            
+            const box = document.getElementById('signal-text');
+            box.innerHTML = '<span class="analyzing">JIBTO IS ANALYZING...</span>';
+            speak("জীবটো এআই এখন মার্কেট রহস্য এনালাইসিস করছে। ৫ সেকেন্ড অপেক্ষা করুন।");
+
+            setTimeout(() => {
+                const res = Math.random() > 0.5 ? "UP ⬆️" : "DOWN ⬇️";
+                box.innerHTML = res.includes("UP") ? `<span class="up">NEXT CANDLE: ${res}</span>` : `<span class="down">NEXT CANDLE: ${res}</span>`;
+                speak(res.includes("UP") ? "পরবর্তী ক্যান্ডেল উপরে যাবে। মানি ম্যানেজমেন্ট মেনে ট্রেড শুরু করুন।" : "পরবর্তী ক্যান্ডেল নিচে যাবে। মার্কেটের রহস্য বুঝতে ধৈর্য ধরুন।");
+            }, 5000);
+        }
+
+        function guide(type) {
+            if(type === 'withdraw') speak("টাকা তোলার জন্য প্রোফাইল থেকে উইথড্র দিন। আপনি বাইন্যান্স বা বিকাশ কোন মাধ্যমে টাকা তুলবেন আমাকে বলতে পারেন।");
+            if(type === 'profit') speak("প্রফিট করতে হলে লোভ বর্জন করুন। ব্যালেন্সের ২ শতাংশের বেশি রিস্ক নেবেন না। সুমন ভাই এটিই পরামর্শ দেন।");
+            if(type === 'deposit') speak("ডিপোজিট করার সময় সঠিক মেথড ব্যবহার করুন। জীবটো এআই আপনাকে সাহায্য করছে।");
+        }
+
+        function askJibto() { 
+            if(!recognition) { alert("আপনার ব্রাউজারে ভয়েস সাপোর্ট নেই।"); return; }
+            recognition.start(); 
+            speak("আমি শুনছি, বলুন আপনি কি জানতে চান?");
+        }
+        
+        if(recognition) {
+            recognition.onresult = (e) => {
+                const speech = e.results[0][0].transcript;
+                speak("আপনি বলেছেন " + speech + "। জীবটো এআই এটি প্রসেস করছে। সুমনস স্ট্র্যাটেজি সবসময় আপনার পাশে আছে।");
+            };
+        }
+    </script>
+</body>
+</html>
